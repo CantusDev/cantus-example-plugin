@@ -1,0 +1,9 @@
+name = "example-dsp-go"
+version = "0.1.0"
+author = "MJ"
+description = "Example Cantus dsp_cdylib gain filter in Go (cgo)"
+capabilities = ["dsp_filter"]
+
+[runtime]
+kind = "dsp_cdylib"
+library = "libexample_dsp_go.so"

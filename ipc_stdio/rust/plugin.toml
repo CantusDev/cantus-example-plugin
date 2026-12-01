@@ -1,0 +1,9 @@
+name = "example-rust"
+version = "0.1.0"
+author = "MJ"
+description = "Example Cantus ipc_stdio source plugin in Rust"
+capabilities = ["source_manager"]
+
+[runtime]
+kind = "ipc_stdio"
+command = ["./target/release/example-rust"]

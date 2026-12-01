@@ -1,0 +1,13 @@
+name = "example-python"
+version = "0.1.0"
+author = "MJ"
+description = "Example Cantus ipc_stdio plugin template in Python"
+capabilities = []
+
+[runtime]
+kind = "ipc_stdio"
+# Build standalone binary (no Python needed on server):
+#   uv run --with pyinstaller pyinstaller --onefile --name example-python main.py
+# For local dev without building, use:
+#   command = ["python3", "main.py"]
+command = ["./example-python"]

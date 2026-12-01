@@ -1,0 +1,13 @@
+name = "example-ts"
+version = "0.1.0"
+author = "MJ"
+description = "Example Cantus ipc_stdio plugin template in TypeScript (Bun)"
+capabilities = []
+
+[runtime]
+kind = "ipc_stdio"
+# Build standalone binary (no Bun needed on server):
+#   bun build --compile index.ts --outfile example-ts
+# For local dev without building, use:
+#   command = ["bun", "run", "index.ts"]
+command = ["./example-ts"]

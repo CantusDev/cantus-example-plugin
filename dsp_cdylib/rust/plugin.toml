@@ -1,0 +1,9 @@
+name = "example-dsp-rust"
+version = "0.1.0"
+author = "MJ"
+description = "Example Cantus dsp_cdylib gain filter in Rust"
+capabilities = ["dsp_filter"]
+
+[runtime]
+kind = "dsp_cdylib"
+library = "target/release/libexample_dsp_rust.so"
