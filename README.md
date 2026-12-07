@@ -1,36 +1,50 @@
+<div align="center">
+
 # Cantus Example Plugins
 
-Official polyglot plugin examples for **Cantus**.
+**build cantus plugins your own way.**
 
-## Structure
+</div>
 
-### `ipc_stdio/` — Out-of-Process JSON-RPC Stdio Source Plugins
-Communicates with Cantus over newline-delimited JSON on `stdin`/`stdout` (`handshake`, `load_item`, `open_stream`).
+---
 
-- [`ipc_stdio/typescript`](ipc_stdio/typescript) — TypeScript (Bun)
-- [`ipc_stdio/python`](ipc_stdio/python) — Python 3
-- [`ipc_stdio/go`](ipc_stdio/go) — Go
-- [`ipc_stdio/rust`](ipc_stdio/rust) — Rust
+## Examples
 
-### `dsp_cdylib/` — In-Process C ABI Audio Filter Plugins
-Exports `cantus_dsp_plugin_v1` returning a `CantusDspVTable` (`abi_version = 1`).
+### `ipc_stdio/` — Out-of-Process JSON-RPC Plugins
 
-- [`dsp_cdylib/rust`](dsp_cdylib/rust) — Rust (`cdylib`)
-- [`dsp_cdylib/go`](dsp_cdylib/go) — Go (`cgo -buildmode=c-shared`)
-- `dsp_cdylib/cpp` — *(coming soon)*
+Communicates with Cantus over newline-delimited JSON on `stdin`/`stdout` (`handshake`, `load_item`, `open_stream`). Any language that can read/write `stdin`/`stdout` is supported.
 
-## Other Languages
+| Language | Path |
+| --- | --- |
+| TypeScript (Bun) | [`ipc_stdio/typescript`](ipc_stdio/typescript) |
+| Python 3 | [`ipc_stdio/python`](ipc_stdio/python) |
+| Go | [`ipc_stdio/go`](ipc_stdio/go) |
+| Rust | [`ipc_stdio/rust`](ipc_stdio/rust) |
 
-Languages not listed above are **still supported**:
-- **`ipc_stdio`**: any language that can read/write newline-delimited JSON over `stdin`/`stdout` (e.g., Java, Kotlin, C#, Ruby, PHP, Lua, Deno, Node.js).
-- **`dsp_cdylib`**: any language that can compile a C ABI shared library (`.so` / `.dylib` / `.dll`) exporting `cantus_dsp_plugin_v1` (e.g., C, C++, Zig, Nim).
+### `dsp_cdylib/` — In-Process C ABI Audio Filters
 
-## Quick Lint & Build
+Exports `cantus_dsp_plugin_v1` returning a `CantusDspVTable` (`abi_version = 1`). Any language that can compile a C ABI shared library (`.so` / `.dylib` / `.dll`) is supported.
 
-- **TypeScript**: `bunx @biomejs/biome check ipc_stdio/typescript/index.ts`
-- **TypeScript (Standalone Binary)**: `cd ipc_stdio/typescript && bun build --compile index.ts --outfile example-ts` *(no Bun runtime needed on server)*
-- **Python**: `uv run --with ruff ruff check ipc_stdio/python/main.py`
-- **Python (Standalone Binary)**: `cd ipc_stdio/python && uv run --with pyinstaller pyinstaller --onefile --name example-python main.py` *(outputs `dist/example-python`, no Python runtime needed on server)*
-- **Go (`ipc_stdio`)**: `cd ipc_stdio/go && go vet ./... && go build -o example-go .`
-- **Go (`dsp_cdylib`)**: `cd dsp_cdylib/go && go vet ./... && go build -buildmode=c-shared -o libexample_dsp_go.so .`
-- **Rust (`ipc_stdio` / `dsp_cdylib`)**: `cargo clippy --all-targets && cargo build --release`
+| Language | Path |
+| --- | --- |
+| Rust (`cdylib`) | [`dsp_cdylib/rust`](dsp_cdylib/rust) |
+| Go (`cgo -buildmode=c-shared`) | [`dsp_cdylib/go`](dsp_cdylib/go) |
+
+## Lint & Build
+
+```bash
+# TypeScript (lint & standalone binary)
+bunx @biomejs/biome check ipc_stdio/typescript/index.ts
+cd ipc_stdio/typescript && bun build --compile index.ts --outfile example-ts
+
+# Python (lint & standalone binary)
+uv run --with ruff ruff check ipc_stdio/python/main.py
+cd ipc_stdio/python && uv run --with pyinstaller pyinstaller --onefile --name example-python main.py
+
+# Go (ipc_stdio & dsp_cdylib)
+cd ipc_stdio/go && go vet ./... && go build -o example-go .
+cd dsp_cdylib/go && go vet ./... && go build -buildmode=c-shared -o libexample_dsp_go.so .
+
+# Rust (ipc_stdio & dsp_cdylib)
+cargo clippy --all-targets && cargo build --release
+```
